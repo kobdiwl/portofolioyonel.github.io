@@ -1,0 +1,161 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liyonel — Portofolio Lengkap</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-1: #0f0c29;
+  --bg-2: #24243e;
+  --accent: #00fff7;
+  --accent-2: #ff66c4;
+  --text: #e6f7ff;
+}
+* {box-sizing:border-box;margin:0;padding:0;}
+body {
+  font-family: Inter, sans-serif;
+  background: linear-gradient(135deg,var(--bg-1),var(--bg-2));
+  color: var(--text);
+  overflow-x:hidden;
+}
+a {text-decoration:none;}
+.fullscreen {height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;}
+#intro h1 {font-family: Orbitron, sans-serif; font-size: 40px; color: var(--accent);}
+#intro p {margin-top:12px; font-size: 20px; min-height:28px;}
+#startBtn {margin-top: 28px;padding: 12px 20px;border-radius: 8px;font-size: 16px;font-weight: 700;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06222b;cursor:pointer;animation: pulse 1.8s infinite;}
+@keyframes pulse {0% {box-shadow:0 0 0 0 rgba(0,255,247,0.7);}70% {box-shadow:0 0 0 12px rgba(0,255,247,0);}100% {box-shadow:0 0 0 0 rgba(0,255,247,0);}}
+.hidden {display:none;}
+.fade-in {animation: fadeIn 1s ease forwards;}
+@keyframes fadeIn {from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);}}
+header {display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(0,0,0,0.25);backdrop-filter:blur(6px);position:sticky;top:0;z-index:10;}
+.brand {display:flex;align-items:center;gap:10px;}
+.brand img {height:40px;}
+.brand h1 {font-family:Orbitron, sans-serif; font-size:20px; color: var(--accent);}
+nav a {color:var(--text); margin-left:12px; font-weight:600;}
+.container {max-width:1100px;margin:20px auto;padding:0 20px;}
+section {margin-top:50px;}
+h3 {color:var(--accent);margin-bottom:15px;font-size:22px;}
+.project, .testimonial, .blog-post {background:rgba(255,255,255,0.03);padding:14px;border-radius:12px;transition:transform 0.3s, box-shadow 0.3s;}
+.project:hover, .testimonial:hover, .blog-post:hover {transform:translateY(-6px); box-shadow:0 8px 20px rgba(0,0,0,0.3);}
+.bar {height:12px;background:rgba(255,255,255,0.05);border-radius:8px;overflow:hidden;margin-top:5px;}
+.bar > i {display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;}
+.blob {position:absolute;filter:blur(40px);opacity:0.12;animation: blobMove 12s ease-in-out infinite alternate;}
+.blob.b1 {width:260px;height:260px;top:-40px;right:-60px;background:linear-gradient(45deg,var(--accent),var(--accent-2));border-radius:50%;}
+.blob.b2 {width:180px;height:180px;bottom:40px;left:-40px;background:linear-gradient(45deg,#7b61ff,#00fff7);border-radius:50%;}
+@keyframes blobMove {0% {transform: translate(0,0) scale(1);}50% {transform: translate(30px, -20px) scale(1.05);}100% {transform: translate(-20px, 25px) scale(0.95);}}
+canvas#particles {position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;}
+.skills-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.timeline {border-left:2px solid var(--accent);padding-left:15px;}
+.timeline-item {margin-bottom:20px;position:relative;}
+.timeline-item::before {content:'';position:absolute;left:-10px;top:5px;width:10px;height:10px;background:var(--accent);border-radius:50%;}
+.testimonials {display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+.blog {display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+.contact-buttons a {display:inline-block;padding:10px 16px;border-radius:8px;margin-right:10px;font-weight:700;}
+.btn-wa {background:linear-gradient(90deg,#25D366,#128C7E);color:white;}
+.btn-gh {background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06222b;}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<section id="intro" class="fullscreen">
+  <h1>Halo, Saya Liyonel</h1>
+  <p><span id="typed"></span></p>
+  <button id="startBtn">Mulai</button>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+</section>
+
+<section id="mainContent" class="hidden">
+  <header>
+    <div class="brand"><img src="https://iili.io/FsaUmqQ.jpg"><h1>Liyonel</h1></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container fade-in" id="about">
+    <h3>Tentang Saya</h3>
+    <p>Saya Liyonel Albretus Ginting Manik — seorang web developer kreatif dengan fokus pada pembuatan website modern, responsif, dan interaktif. Berpengalaman di HTML, CSS, JavaScript, serta integrasi API, saya selalu berusaha menciptakan pengalaman pengguna yang memikat dan performa optimal. Selain itu, saya gemar mempelajari teknologi baru seperti Web3, animasi web, dan integrasi IoT.</p>
+  </div>
+
+  <div class="container fade-in" id="skills">
+    <h3>Skills</h3>
+    <div class="skills-grid">
+      <div><strong>Front-end</strong><div class="bar"><i style="width:95%"></i></div></div>
+      <div><strong>Back-end</strong><div class="bar"><i style="width:85%"></i></div></div>
+      <div><strong>UI/UX Design</strong><div class="bar"><i style="width:90%"></i></div></div>
+      <div><strong>API Integration</strong><div class="bar"><i style="width:88%"></i></div></div>
+      <div><strong>Tools</strong><div class="bar"><i style="width:92%"></i></div></div>
+    </div>
+  </div>
+
+  <div class="container fade-in" id="projects">
+    <h3>Proyek Unggulan</h3>
+    <div class="project">Website Builder AI - Tool pembuatan landing page otomatis dengan API</div>
+    <div class="project">Chatbot WhatsApp - Otomasi pesan pelanggan</div>
+    <div class="project">Dashboard IoT - Monitoring perangkat real-time</div>
+    <div class="project"><a href="https://kobdiwl.github.io/yonzweb.github.io/" target="_blank">Link Penjualan Saya</a></div>
+  </div>
+
+  <div class="container fade-in" id="experience">
+    <h3>Pengalaman</h3>
+    <div class="timeline">
+      <div class="timeline-item"><strong>2024</strong> - Web Developer Freelance</div>
+      <div class="timeline-item"><strong>2023</strong> - Internship Frontend Dev</div>
+    </div>
+  </div>
+
+  <div class="container fade-in" id="testimonials">
+    <h3>Testimoni Klien</h3>
+    <div class="testimonials">
+      <div class="testimonial">"Kerja cepat dan hasil memuaskan!" - Andi</div>
+      <div class="testimonial">"Profesional dan kreatif!" - Siti</div>
+    </div>
+  </div>
+
+  <div class="container fade-in" id="blog">
+    <h3>Blog</h3>
+    <div class="blog">
+      <div class="blog-post">Tips Membuat Website Cepat</div>
+      <div class="blog-post">Pengenalan Web Animations API</div>
+    </div>
+  </div>
+
+  <div class="container fade-in" id="contact">
+    <h3>Kontak</h3>
+    <div class="contact-buttons">
+      <a class="btn-wa" href="https://wa.me/6281430089113" target="_blank">WhatsApp Saya</a>
+      <a class="btn-gh" href="https://kobdiwl.github.io/yonzweb.github.io/" target="_blank">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const words = ["Frontend Developer","UI Designer","Creative Coder","Fullstack Explorer","Animation Enthusiast","Problem Solver"];
+let i=0,j=0,forward=true,typed=document.getElementById("typed");
+function type(){let word=words[i];if(forward){j++;if(j>word.length){forward=false;setTimeout(type,1000);return;}}else{j--;if(j==0){forward=true;i=(i+1)%words.length;}}typed.textContent = word.substring(0,j);setTimeout(type, forward?120:60);}type();
+document.getElementById("startBtn").addEventListener("click",()=>{
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("mainContent").classList.remove("hidden");
+ document.querySelectorAll(".bar > i").forEach((bar)=>{
+   bar.style.transition="width 1.5s ease";
+   let w=bar.getAttribute("style").match(/width:(\d+%)/)[1];
+   setTimeout(()=> bar.style.width = w, 300);
+ });
+});
+let c=document.getElementById("particles"),ctx=c.getContext("2d"),particles=[];
+function resize(){c.width=innerWidth;c.height=innerHeight;}resize();addEventListener("resize",resize);
+for(let k=0;k<60;k++){particles.push({x:Math.random()*c.width,y:Math.random()*c.height,dx:(Math.random()-0.5)*0.5,dy:(Math.random()-0.5)*0.5});}
+function drawParticles(){ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle="rgba(255,255,255,0.5)";particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fill();p.x+=p.dx;p.y+=p.dy;if(p.x<0||p.x>c.width) p.dx*=-1;if(p.y<0||p.y>c.height) p.dy*=-1;});requestAnimationFrame(drawParticles);}drawParticles();
+</script>
+</body>
+</html>
